@@ -649,7 +649,7 @@
             pointer-events: none;
             backdrop-filter: blur(8px);
             border: 1px solid rgba(255, 255, 255, 0.25);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
             display: inline-block;
         }
 
@@ -700,7 +700,7 @@
         .camera-zoom-btn.active {
             background: #ffffff;
             color: #111827;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
         }
 
         .camera-zoom-slider-row {
@@ -736,7 +736,7 @@
             border-radius: 50%;
             background: #ffffff;
             cursor: pointer;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
             border: 2px solid #3b82f6;
             transition: transform 0.1s;
         }
@@ -751,7 +751,7 @@
             border-radius: 50%;
             background: #ffffff;
             cursor: pointer;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
             border: 2px solid #3b82f6;
         }
 
@@ -836,10 +836,34 @@
             border-color: #38bdf8;
             border-style: solid;
         }
-        .ocr-corner-tl { top: -2px; left: -2px; border-width: 4px 0 0 4px; border-top-left-radius: 10px; }
-        .ocr-corner-tr { top: -2px; right: -2px; border-width: 4px 4px 0 0; border-top-right-radius: 10px; }
-        .ocr-corner-bl { bottom: -2px; left: -2px; border-width: 0 0 4px 4px; border-bottom-left-radius: 10px; }
-        .ocr-corner-br { bottom: -2px; right: -2px; border-width: 0 4px 4px 0; border-bottom-right-radius: 10px; }
+
+        .ocr-corner-tl {
+            top: -2px;
+            left: -2px;
+            border-width: 4px 0 0 4px;
+            border-top-left-radius: 10px;
+        }
+
+        .ocr-corner-tr {
+            top: -2px;
+            right: -2px;
+            border-width: 4px 4px 0 0;
+            border-top-right-radius: 10px;
+        }
+
+        .ocr-corner-bl {
+            bottom: -2px;
+            left: -2px;
+            border-width: 0 0 4px 4px;
+            border-bottom-left-radius: 10px;
+        }
+
+        .ocr-corner-br {
+            bottom: -2px;
+            right: -2px;
+            border-width: 0 4px 4px 0;
+            border-bottom-right-radius: 10px;
+        }
 
         .ocr-laser-line {
             position: absolute;
@@ -853,9 +877,20 @@
         }
 
         @keyframes ocrScanLaser {
-            0% { top: 0%; opacity: 0.2; }
-            50% { top: 96%; opacity: 1; }
-            100% { top: 0%; opacity: 0.2; }
+            0% {
+                top: 0%;
+                opacity: 0.2;
+            }
+
+            50% {
+                top: 96%;
+                opacity: 1;
+            }
+
+            100% {
+                top: 0%;
+                opacity: 0.2;
+            }
         }
 
         .ocr-frame-hint {
@@ -900,6 +935,7 @@
             box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
             transition: all 0.2s ease;
         }
+
         .btn-capture-ocr:active {
             transform: scale(0.98);
         }
@@ -921,6 +957,7 @@
             margin-top: 4px;
             transition: all 0.2s ease;
         }
+
         .btn-quick-switch-ocr:hover {
             background: rgba(255, 255, 255, 0.22);
             color: #ffffff;
@@ -943,6 +980,7 @@
             color: white;
             backdrop-filter: blur(4px);
         }
+
         .ocr-loading-overlay.active {
             display: flex;
         }
@@ -965,6 +1003,7 @@
             max-height: 85%;
             overflow-y: auto;
         }
+
         .ocr-result-sheet.active {
             display: block;
         }
@@ -1015,8 +1054,17 @@
         }
 
         @keyframes pulse-light {
-            0%, 100% { opacity: 0.6; box-shadow: 0 0 8px #FF0000; }
-            50% { opacity: 1; box-shadow: 0 0 15px #FF0000, 0 0 25px #FF0000; }
+
+            0%,
+            100% {
+                opacity: 0.6;
+                box-shadow: 0 0 8px #FF0000;
+            }
+
+            50% {
+                opacity: 1;
+                box-shadow: 0 0 15px #FF0000, 0 0 25px #FF0000;
+            }
         }
 
         /* PDF Export Styles */
@@ -1221,14 +1269,17 @@
                 padding: 0;
                 border-right: none;
                 border-top: 1px solid var(--border-color);
-                box-shadow: 0 -10px 25px rgba(0,0,0,0.05);
+                box-shadow: 0 -10px 25px rgba(0, 0, 0, 0.05);
                 z-index: 1000;
                 background: rgba(255, 255, 255, 0.95);
                 backdrop-filter: blur(10px);
             }
-            .sidebar .logo, .sidebar-footer {
+
+            .sidebar .logo,
+            .sidebar-footer {
                 display: none;
             }
+
             .nav-menu {
                 flex-direction: row;
                 width: 100%;
@@ -1237,9 +1288,11 @@
                 gap: 0;
                 padding-bottom: env(safe-area-inset-bottom, 0px);
             }
+
             .nav-en {
                 display: none;
             }
+
             .nav-item {
                 flex: 1;
                 flex-direction: column;
@@ -1250,30 +1303,37 @@
                 color: var(--text-muted);
                 position: relative;
             }
+
             .nav-text {
                 font-size: 0.75rem;
                 font-weight: 700;
             }
+
             .nav-item svg {
                 width: 22px;
                 height: 22px;
                 transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             }
+
             .nav-item:hover {
                 transform: none;
                 background: transparent;
             }
+
             .nav-item.active {
                 box-shadow: none;
                 background: transparent;
                 color: var(--primary-color);
             }
+
             .nav-item.active::before {
                 display: none;
             }
+
             .nav-item.active svg {
                 transform: translateY(-2px) scale(1.1);
             }
+
             .nav-item::after {
                 content: '';
                 position: absolute;
@@ -1286,48 +1346,60 @@
                 border-radius: 0 0 4px 4px;
                 transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             }
+
             .nav-item.active::after {
                 width: 32px;
             }
+
             .main-content {
                 margin-left: 0;
                 padding: 1.5rem 1rem 100px 1rem;
             }
+
             header {
                 flex-direction: column;
                 align-items: flex-start;
                 gap: 1rem;
                 margin-bottom: 1.5rem;
             }
+
             .container {
                 padding: 1.5rem;
             }
+
             .input-group {
                 flex-direction: column;
             }
+
             .input-group .btn {
                 width: 100%;
                 justify-content: center;
             }
+
             .actions {
                 flex-direction: column;
                 gap: 0.75rem;
             }
+
             .actions .btn {
                 width: 100%;
                 margin: 0;
             }
+
             div[style*="grid-template-columns: 1fr 1fr;"] {
                 grid-template-columns: 1fr !important;
             }
+
             .items-list {
                 border: none;
                 background: transparent;
                 box-shadow: none;
             }
+
             .item-row.header {
                 display: none;
             }
+
             .item-row {
                 display: flex;
                 flex-direction: row;
@@ -1339,10 +1411,11 @@
                 border-radius: 12px;
                 margin-bottom: 0.75rem;
                 border: 1px solid var(--border-color);
-                box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
             }
+
             /* First element: ID/Code */
-            .item-row > *:nth-child(1) {
+            .item-row>*:nth-child(1) {
                 flex: 0 0 100% !important;
                 width: 100% !important;
                 font-size: 0.85rem;
@@ -1350,8 +1423,9 @@
                 margin-bottom: 0.25rem;
                 text-align: left !important;
             }
+
             /* Second element: Name */
-            .item-row > *:nth-child(2) {
+            .item-row>*:nth-child(2) {
                 flex: 0 0 100% !important;
                 width: 100% !important;
                 font-size: 1.05rem;
@@ -1361,35 +1435,42 @@
                 text-align: left !important;
                 line-height: 1.4;
             }
+
             /* Third element */
-            .item-row > *:nth-child(3) {
+            .item-row>*:nth-child(3) {
                 flex: 0 1 auto !important;
                 text-align: left !important;
                 justify-content: flex-start !important;
                 width: auto !important;
             }
+
             /* Last element (if it's not the 2nd child) */
-            .item-row > *:last-child:not(:nth-child(2)) {
+            .item-row>*:last-child:not(:nth-child(2)) {
                 flex: 1 1 auto !important;
                 text-align: right !important;
                 justify-content: flex-end !important;
                 width: auto !important;
             }
+
             /* Fix QTY Controls specifically */
-            .item-row > span[style*="gap: 0.5rem;"] {
+            .item-row>span[style*="gap: 0.5rem;"] {
                 flex: 0 1 auto !important;
                 justify-content: flex-start !important;
             }
+
             .barcode-box {
                 padding: 1.5rem;
             }
+
             .barcode-bars {
                 font-size: 1.5rem;
             }
+
             .location-modal {
                 padding: 0.5rem 0.25rem !important;
                 align-items: center !important;
             }
+
             .location-modal-content {
                 padding: 1.25rem 1rem !important;
                 width: 96% !important;
@@ -1400,6 +1481,7 @@
                 -webkit-overflow-scrolling: touch !important;
                 margin: auto !important;
             }
+
             .location-modal-value {
                 font-size: 1.75rem;
             }
@@ -1419,18 +1501,25 @@
     <div class="location-modal" id="verificationModal">
         <div class="location-modal-content" style="max-width: 400px; padding: 2.5rem 2rem;">
             <div class="location-modal-icon" style="background: rgba(139, 92, 246, 0.1); color: #8b5cf6;">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
             </div>
             <div class="location-modal-title" style="margin-bottom: 0.5rem;">ยืนยันสิทธิ์การแก้ไข</div>
             <p style="color: var(--text-muted); font-size: 0.9rem; text-align: center; margin-bottom: 1.5rem;">
-                กรุณาระบุ <strong>รหัสงาน (Job ID)</strong> หรือ <strong>ชื่อผู้เบิก</strong> ให้ตรงกับรายการที่คุณต้องการแก้ไข
+                กรุณาระบุ <strong>รหัสงาน (Job ID)</strong> หรือ <strong>ชื่อผู้เบิก</strong>
+                ให้ตรงกับรายการที่คุณต้องการแก้ไข
             </p>
             <div class="form-group" style="text-align: left;">
-                <input type="text" id="verifyIdentityInput" class="form-control" placeholder="รหัสงาน หรือ ชื่อผู้เบิก" autocomplete="off">
+                <input type="text" id="verifyIdentityInput" class="form-control" placeholder="รหัสงาน หรือ ชื่อผู้เบิก"
+                    autocomplete="off">
             </div>
             <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
                 <button class="btn btn-secondary" style="flex: 1;" onclick="closeVerificationPopup()">ยกเลิก</button>
-                <button class="btn btn-primary" style="flex: 1; background: #8b5cf6; border-color: #8b5cf6;" onclick="confirmVerification()">ตรวจสอบ</button>
+                <button class="btn btn-primary" style="flex: 1; background: #8b5cf6; border-color: #8b5cf6;"
+                    onclick="confirmVerification()">ตรวจสอบ</button>
             </div>
         </div>
     </div>
@@ -1473,19 +1562,34 @@
                 -</div>
 
             <!-- Optional Serial Number Field -->
-            <div style="text-align: left; margin-bottom: 1.5rem; background: #f8fafc; padding: 1rem 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
-                    <label for="addPopupSerial" style="color: var(--text-muted); font-weight: 700; font-size: 0.8rem; text-transform: uppercase; display: flex; align-items: center; gap: 4px;">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><line x1="7" y1="8" x2="17" y2="8"></line><line x1="7" y1="12" x2="17" y2="12"></line><line x1="7" y1="16" x2="13" y2="16"></line></svg>
+            <div
+                style="text-align: left; margin-bottom: 1.5rem; background: #f8fafc; padding: 1rem 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+                <div
+                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+                    <label for="addPopupSerial"
+                        style="color: var(--text-muted); font-weight: 700; font-size: 0.8rem; text-transform: uppercase; display: flex; align-items: center; gap: 4px;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                            <line x1="7" y1="8" x2="17" y2="8"></line>
+                            <line x1="7" y1="12" x2="17" y2="12"></line>
+                            <line x1="7" y1="16" x2="13" y2="16"></line>
+                        </svg>
                         หมายเลขซีเรียล (Serial Number / S/N)
                     </label>
                     <span style="font-size: 0.72rem; color: var(--text-muted);">(ไม่บังคับ / Optional)</span>
                 </div>
                 <div style="display: flex; gap: 0.5rem;">
-                    <input type="text" id="addPopupSerial" placeholder="กรอก หรือยิงซีเรียลข้างกล่อง..." onkeydown="if(event.key === 'Enter') { event.preventDefault(); }" style="flex: 1; padding: 0.6rem 0.85rem; border: 1px solid var(--border-color); border-radius: 8px; font-size: 0.9rem; font-family: monospace; outline: none; background: white;">
-                    <button type="button" class="btn btn-secondary" onclick="openCamera('addPopupSerial')" title="เปิดกล้องยิงซีเรียล" style="padding: 0.6rem 0.85rem; display: inline-flex; align-items: center; gap: 4px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; white-space: nowrap; background: #e0e7ff; border: 1px solid #c7d2fe; color: #4338ca; cursor: pointer;">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                    <input type="text" id="addPopupSerial" placeholder="กรอก หรือยิงซีเรียลข้างกล่อง..."
+                        onkeydown="if(event.key === 'Enter') { event.preventDefault(); }"
+                        style="flex: 1; padding: 0.6rem 0.85rem; border: 1px solid var(--border-color); border-radius: 8px; font-size: 0.9rem; font-family: monospace; outline: none; background: white;">
+                    <button type="button" class="btn btn-secondary" onclick="openCamera('addPopupSerial')"
+                        title="เปิดกล้องยิงซีเรียล"
+                        style="padding: 0.6rem 0.85rem; display: inline-flex; align-items: center; gap: 4px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; white-space: nowrap; background: #e0e7ff; border: 1px solid #c7d2fe; color: #4338ca; cursor: pointer;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z">
+                            </path>
                             <circle cx="12" cy="13" r="4"></circle>
                         </svg>
                         ยิงซีเรียล
@@ -1664,12 +1768,13 @@
             <div class="view active" id="view-1">
                 <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
                     <h2 style="margin: 0; padding: 0; border: none;">เพิ่มรายการสินค้า</h2>
-                    <span id="editingBadge" style="display: none; background: #FEF3C7; color: #D97706; padding: 0.25rem 0.75rem; border-radius: 99px; font-size: 0.85rem; font-weight: 600;">กำลังแก้ไขรายการที่ถูกส่งคืน</span>
+                    <span id="editingBadge"
+                        style="display: none; background: #FEF3C7; color: #D97706; padding: 0.25rem 0.75rem; border-radius: 99px; font-size: 0.85rem; font-weight: 600;">กำลังแก้ไขรายการที่ถูกส่งคืน</span>
                 </div>
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
                     <div class="form-group" style="margin-bottom: 0;">
                         <label for="reqJobId">รหัสงาน / ชื่อโครงการ</label>
-                        <input type="text" id="reqJobId" list="jobIdOptions" placeholder="พิมพ์หรือเลือกรหัสงาน..." autocomplete="off">
+                        <input type="text" id="reqJobId" list="jobIdOptions" placeholder="เช่น JOB-1042 หรือเลือกจากรายการ..." autocomplete="off">
                         <datalist id="jobIdOptions"></datalist>
                     </div>
                     <div class="form-group" style="margin-bottom: 0;">
@@ -1681,7 +1786,8 @@
                 <div class="form-group">
                     <label for="barcode">สแกนบาร์โค้ดภายใน (ชั้นวาง)</label>
                     <div class="input-group">
-                        <input type="text" id="barcode" placeholder="สแกนหรือกรอกบาร์โค้ด..." onkeypress="handleBarcodeEnter(event)">
+                        <input type="text" id="barcode" placeholder="สแกนหรือกรอกบาร์โค้ด..."
+                            onkeypress="handleBarcodeEnter(event)">
                         <button class="btn btn-secondary btn-icon" onclick="openCamera()" title="เปิดกล้องสแกน">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1761,7 +1867,10 @@
             <div class="view" id="view-submitted">
                 <div class="text-center" style="padding: 3rem 0;">
                     <div class="success-icon">
-                        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
                     </div>
                     <h2 style="border: none; padding: 0; margin-bottom: 1rem;">ส่งรายการเบิกสำเร็จ</h2>
                     <p style="color: var(--text-muted); margin-bottom: 2rem;">
@@ -1800,20 +1909,27 @@
                         <div
                             style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 1rem;">
                             <div>
-                                <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 0.35rem; text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px;">
+                                <p
+                                    style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 0.35rem; text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px;">
                                     รหัสงาน / โครงการ (Job / Project Code)
                                 </p>
-                                <h3 id="warehouseJobId" style="font-family: 'Inter', monospace, sans-serif; margin: 0; font-size: 1.5rem; font-weight: 800; color: var(--text-main);">-</h3>
+                                <h3 id="warehouseJobId"
+                                    style="font-family: 'Inter', monospace, sans-serif; margin: 0; font-size: 1.5rem; font-weight: 800; color: var(--text-main);">
+                                    -</h3>
                             </div>
                             <div style="text-align: right;">
-                                <span class="badge" style="font-size: 0.85rem; padding: 0.35rem 0.85rem; margin-bottom: 0.4rem; display: inline-block;">รอตรวจสอบ</span>
+                                <span class="badge"
+                                    style="font-size: 0.85rem; padding: 0.35rem 0.85rem; margin-bottom: 0.4rem; display: inline-block;">รอตรวจสอบ</span>
                                 <div>
                                     <span style="color: var(--text-muted); font-size: 0.85rem;">ชื่อผู้เบิก: </span>
-                                    <strong id="warehouseReqName" style="font-weight: 700; color: var(--text-main);">-</strong>
+                                    <strong id="warehouseReqName"
+                                        style="font-weight: 700; color: var(--text-main);">-</strong>
                                 </div>
                                 <div style="margin-top: 0.35rem;">
                                     <span style="color: var(--text-muted); font-size: 0.85rem;">สรุปรายการ: </span>
-                                    <strong id="warehouseHeaderItemCount" style="color: var(--primary-color); font-weight: 700;">- รายการ (- ชิ้น)</strong>
+                                    <strong id="warehouseHeaderItemCount"
+                                        style="color: var(--primary-color); font-weight: 700;">- รายการ (-
+                                        ชิ้น)</strong>
                                 </div>
                             </div>
                         </div>
@@ -1821,47 +1937,89 @@
                         <!-- Scannable Job Barcode Container for Express Software -->
                         <div id="warehouseJobBarcodeContainer"
                             style="background: #f8fafc; border: 1.5px dashed #cbd5e1; border-radius: 12px; padding: 1rem 1.25rem; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: inset 0 1px 3px rgba(0,0,0,0.02);">
-                            <div style="display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 440px; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;">
-                                <div style="font-size: 0.78rem; font-weight: 700; color: #475569; display: flex; align-items: center; gap: 0.4rem; text-transform: uppercase; letter-spacing: 0.3px;">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 5v14M8 5v14M12 5v14M17 5v14M21 5v14"/></svg>
+                            <div
+                                style="display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 440px; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;">
+                                <div
+                                    style="font-size: 0.78rem; font-weight: 700; color: #475569; display: flex; align-items: center; gap: 0.4rem; text-transform: uppercase; letter-spacing: 0.3px;">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.2">
+                                        <path d="M3 5v14M8 5v14M12 5v14M17 5v14M21 5v14" />
+                                    </svg>
                                     บาร์โค้ดรหัสงาน (สแกนเข้าโปรแกรม Express)
                                 </div>
-                                <span style="font-size: 0.72rem; color: #059669; font-weight: 700; background: rgba(5, 150, 105, 0.1); padding: 0.15rem 0.5rem; border-radius: 4px;">
+                                <span
+                                    style="font-size: 0.72rem; color: #059669; font-weight: 700; background: rgba(5, 150, 105, 0.1); padding: 0.15rem 0.5rem; border-radius: 4px;">
                                     CODE 128
                                 </span>
                             </div>
-                            <div style="background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.03); max-width: 100%; overflow-x: auto; display: flex; justify-content: center;">
-                                <svg id="warehouseJobBarcode" style="min-height: 58px; max-width: 100%; display: block;"></svg>
+                            <div
+                                style="background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.03); max-width: 100%; overflow-x: auto; display: flex; justify-content: center;">
+                                <svg id="warehouseJobBarcode"
+                                    style="min-height: 58px; max-width: 100%; display: block;"></svg>
                             </div>
-                            <div style="font-size: 0.76rem; color: #64748b; margin-top: 0.4rem; text-align: center; display: flex; align-items: center; justify-content: center; gap: 0.35rem;">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display: inline-block; vertical-align: -2px;"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path></svg>
+                            <div
+                                style="font-size: 0.76rem; color: #64748b; margin-top: 0.4rem; text-align: center; display: flex; align-items: center; justify-content: center; gap: 0.35rem;">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f59e0b"
+                                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                                    style="display: inline-block; vertical-align: -2px;">
+                                    <path d="M9 18h6"></path>
+                                    <path d="M10 22h4"></path>
+                                    <path
+                                        d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14">
+                                    </path>
+                                </svg>
                                 สแกนบาร์โค้ดนี้เข้าโปรแกรม Express เพื่อบันทึกการตัดจ่ายตามรหัสงานได้ทันที
                             </div>
                         </div>
                     </div>
 
                     <!-- Summary of Items KPI Strip -->
-                    <div style="background: white; border: 1.5px solid var(--border-color); border-radius: 14px; padding: 0.9rem 1.4rem; margin-bottom: 1.25rem; display: flex; justify-content: space-around; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.02); flex-wrap: wrap; gap: 0.75rem;">
+                    <div
+                        style="background: white; border: 1.5px solid var(--border-color); border-radius: 14px; padding: 0.9rem 1.4rem; margin-bottom: 1.25rem; display: flex; justify-content: space-around; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.02); flex-wrap: wrap; gap: 0.75rem;">
                         <div style="display: flex; align-items: center; gap: 0.85rem;">
-                            <div style="background: rgba(255, 65, 108, 0.1); color: var(--primary-color); width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect><line x1="8" y1="11" x2="16" y2="11"></line><line x1="8" y1="15" x2="13" y2="15"></line></svg>
+                            <div
+                                style="background: rgba(255, 65, 108, 0.1); color: var(--primary-color); width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                                    </path>
+                                    <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                    <line x1="8" y1="11" x2="16" y2="11"></line>
+                                    <line x1="8" y1="15" x2="13" y2="15"></line>
+                                </svg>
                             </div>
                             <div>
-                                <div style="font-size: 0.76rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px;">จำนวนรายการสินค้า</div>
-                                <div style="font-size: 1.35rem; font-weight: 800; color: var(--text-main); line-height: 1.2;">
-                                    <span id="warehouseTotalLineItems">0</span> <span style="font-size: 0.82rem; font-weight: 600; color: var(--text-muted);">รายการ</span>
+                                <div
+                                    style="font-size: 0.76rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px;">
+                                    จำนวนรายการสินค้า</div>
+                                <div
+                                    style="font-size: 1.35rem; font-weight: 800; color: var(--text-main); line-height: 1.2;">
+                                    <span id="warehouseTotalLineItems">0</span> <span
+                                        style="font-size: 0.82rem; font-weight: 600; color: var(--text-muted);">รายการ</span>
                                 </div>
                             </div>
                         </div>
                         <div style="height: 36px; width: 1px; background: var(--border-color);"></div>
                         <div style="display: flex; align-items: center; gap: 0.85rem;">
-                            <div style="background: rgba(16, 185, 129, 0.1); color: #10B981; width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"></line><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                            <div
+                                style="background: rgba(16, 185, 129, 0.1); color: #10B981; width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="16.5" y1="9.4" x2="7.5" y2="4.21"></line>
+                                    <path
+                                        d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+                                    </path>
+                                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                                    <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                                </svg>
                             </div>
                             <div>
-                                <div style="font-size: 0.76rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px;">จำนวนชิ้นรวมทั้งหมด</div>
+                                <div
+                                    style="font-size: 0.76rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px;">
+                                    จำนวนชิ้นรวมทั้งหมด</div>
                                 <div style="font-size: 1.35rem; font-weight: 800; color: #10B981; line-height: 1.2;">
-                                    <span id="warehouseTotalQuantity">0</span> <span style="font-size: 0.82rem; font-weight: 600; color: var(--text-muted);">ชิ้น</span>
+                                    <span id="warehouseTotalQuantity">0</span> <span
+                                        style="font-size: 0.82rem; font-weight: 600; color: var(--text-muted);">ชิ้น</span>
                                 </div>
                             </div>
                         </div>
@@ -1879,9 +2037,13 @@
                     </div>
 
                     <!-- Total Items Summary Footer -->
-                    <div style="background: #ffffff; border: 1.5px solid var(--border-color); border-radius: 12px; padding: 1.1rem 1.5rem; margin-top: 1.25rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; box-shadow: 0 2px 8px rgba(0,0,0,0.03);">
-                        <div style="font-weight: 700; color: var(--text-main); font-size: 1.05rem; display: flex; align-items: center; gap: 0.5rem;">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary-color);">
+                    <div
+                        style="background: #ffffff; border: 1.5px solid var(--border-color); border-radius: 12px; padding: 1.1rem 1.5rem; margin-top: 1.25rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; box-shadow: 0 2px 8px rgba(0,0,0,0.03);">
+                        <div
+                            style="font-weight: 700; color: var(--text-main); font-size: 1.05rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                                style="color: var(--primary-color);">
                                 <path d="M9 11l3 3L22 4"></path>
                                 <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
                             </svg>
@@ -1889,10 +2051,15 @@
                         </div>
                         <div style="display: flex; gap: 1.75rem; align-items: baseline; flex-wrap: wrap;">
                             <div style="font-size: 0.95rem; color: var(--text-muted);">
-                                จำนวนรายการ: <strong id="warehouseBottomItemCount" style="color: var(--text-main); font-size: 1.2rem; font-weight: 800;">0</strong> <span style="font-size: 0.85rem;">รายการ</span>
+                                จำนวนรายการ: <strong id="warehouseBottomItemCount"
+                                    style="color: var(--text-main); font-size: 1.2rem; font-weight: 800;">0</strong>
+                                <span style="font-size: 0.85rem;">รายการ</span>
                             </div>
                             <div style="font-size: 0.95rem; color: var(--text-muted);">
-                                จำนวนชิ้นรวม: <strong id="warehouseBottomTotalQty" style="color: var(--primary-color); font-size: 1.4rem; font-weight: 800;">0</strong> <span style="font-size: 0.85rem; font-weight: 700; color: var(--primary-color);">ชิ้น</span>
+                                จำนวนชิ้นรวม: <strong id="warehouseBottomTotalQty"
+                                    style="color: var(--primary-color); font-size: 1.4rem; font-weight: 800;">0</strong>
+                                <span
+                                    style="font-size: 0.85rem; font-weight: 700; color: var(--primary-color);">ชิ้น</span>
                             </div>
                         </div>
                     </div>
@@ -1993,7 +2160,10 @@
             <div class="view" id="view-5">
                 <div class="text-center" style="padding: 3rem 0;">
                     <div class="success-icon">
-                        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
                     </div>
                     <h2 style="border: none; padding: 0; margin-bottom: 1rem;">ดำเนินการเสร็จสิ้น</h2>
                     <p style="color: var(--text-muted); margin-bottom: 2rem;">ตัดยอดสินค้าจาก PDC เรียบร้อยแล้ว
@@ -2047,21 +2217,30 @@
 
     <!-- Camera Modal (Supports Barcode & OCR Text Recognition) -->
     <div class="camera-modal" id="cameraModal">
-        <button class="close-camera" onclick="closeCamera()" style="display: block; position: absolute; top: 20px; right: 20px; background: rgba(0,0,0,0.5); border: none; color: white; font-size: 2rem; cursor: pointer; border-radius: 50%; width: 40px; height: 40px; z-index: 10025; line-height: 1;">&times;</button>
-        
+        <button class="close-camera" onclick="closeCamera()"
+            style="display: block; position: absolute; top: 20px; right: 20px; background: rgba(0,0,0,0.5); border: none; color: white; font-size: 2rem; cursor: pointer; border-radius: 50%; width: 40px; height: 40px; z-index: 10025; line-height: 1;">&times;</button>
+
         <!-- Mode Switcher Tabs -->
         <div class="camera-mode-tabs">
-            <button type="button" id="scanModeBarcodeBtn" class="camera-mode-btn active" onclick="switchScannerMode('barcode')">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5v14M21 5v14M7 5v14M11 5v14M15 5v14M18 5v14"/></svg>
+            <button type="button" id="scanModeBarcodeBtn" class="camera-mode-btn active"
+                onclick="switchScannerMode('barcode')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 5v14M21 5v14M7 5v14M11 5v14M15 5v14M18 5v14" />
+                </svg>
                 <span>สแกนบาร์โค้ด</span>
             </button>
             <button type="button" id="scanModeOcrBtn" class="camera-mode-btn" onclick="switchScannerMode('ocr')">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h3M17 4h3v3M4 17v3h3M20 17v3h-3M9 12h6M12 9v6"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 7V4h3M17 4h3v3M4 17v3h3M20 17v3h-3M9 12h6M12 9v6" />
+                </svg>
                 <span>อ่านชื่อสินค้าบนกล่อง (OCR)</span>
             </button>
         </div>
 
-        <div class="camera-container" style="background: black; border-radius: var(--radius-lg); overflow: hidden; position: relative;">
+        <div class="camera-container"
+            style="background: black; border-radius: var(--radius-lg); overflow: hidden; position: relative;">
             <div id="cameraZoomBadge" class="camera-zoom-badge">1.0x</div>
             <div id="reader" style="width: 100%;"></div>
 
@@ -2079,15 +2258,25 @@
 
             <!-- OCR Loading Overlay -->
             <div id="ocrLoadingOverlay" class="ocr-loading-overlay">
-                <div class="spinner" style="border: 3.5px solid rgba(255,255,255,0.2); border-top-color: #38bdf8; width: 44px; height: 44px; border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
-                <div style="font-weight: 700; font-size: 1rem; color: #f8fafc;" id="ocrLoadingText">กำลังอ่านข้อความบนกล่อง...</div>
+                <div class="spinner"
+                    style="border: 3.5px solid rgba(255,255,255,0.2); border-top-color: #38bdf8; width: 44px; height: 44px; border-radius: 50%; animation: spin 0.8s linear infinite;">
+                </div>
+                <div style="font-weight: 700; font-size: 1rem; color: #f8fafc;" id="ocrLoadingText">
+                    กำลังอ่านข้อความบนกล่อง...</div>
                 <div style="font-size: 0.8rem; color: #94a3b8;">ระบบกำลังตรวจจับและเทียบชื่อสินค้าในคลัง</div>
             </div>
 
             <!-- Orientation toggle button (for barcode scanner) -->
-            <div id="scannerOrientationBtnContainer" style="position: absolute; bottom: 15px; left: 0; width: 100%; display: flex; justify-content: center; z-index: 10;">
-                <button type="button" id="scannerOrientationBtn" onclick="toggleScannerOrientation()" style="background: rgba(0,0,0,0.6); color: white; border: 1px solid rgba(255,255,255,0.3); padding: 0.4rem 0.8rem; border-radius: 99px; font-family: inherit; font-size: 0.8rem; display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; backdrop-filter: blur(4px);">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+            <div id="scannerOrientationBtnContainer"
+                style="position: absolute; bottom: 15px; left: 0; width: 100%; display: flex; justify-content: center; z-index: 10;">
+                <button type="button" id="scannerOrientationBtn" onclick="toggleScannerOrientation()"
+                    style="background: rgba(0,0,0,0.6); color: white; border: 1px solid rgba(255,255,255,0.3); padding: 0.4rem 0.8rem; border-radius: 99px; font-family: inherit; font-size: 0.8rem; display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; backdrop-filter: blur(4px);">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="23 4 23 10 17 10"></polyline>
+                        <polyline points="1 20 1 14 7 14"></polyline>
+                        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                    </svg>
                     <span>สลับแนวสแกน (แนวนอน/แนวตั้ง)</span>
                 </button>
             </div>
@@ -2099,7 +2288,8 @@
         <!-- Action Button for OCR Mode -->
         <div id="cameraOcrActions" class="camera-ocr-actions" style="display: none;">
             <button type="button" class="btn-capture-ocr" onclick="captureAndReadProductName()">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round">
                     <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
                     <circle cx="12" cy="13" r="4"></circle>
                 </svg>
@@ -2110,7 +2300,10 @@
         <!-- Quick Switch Pill in Barcode Mode -->
         <div id="cameraBarcodeActions" style="text-align: center; margin-top: 6px; z-index: 10022;">
             <button type="button" class="btn-quick-switch-ocr" onclick="switchScannerMode('ocr')">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h3M17 4h3v3M4 17v3h3M20 17v3h-3M9 12h6M12 9v6"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 7V4h3M17 4h3v3M4 17v3h3M20 17v3h-3M9 12h6M12 9v6" />
+                </svg>
                 <span>กล่องไม่มีบาร์โค้ด? กดสแกนชื่อสินค้าแทน</span>
             </button>
         </div>
@@ -2118,19 +2311,33 @@
         <!-- Camera Zoom Controls -->
         <div class="camera-zoom-controls-wrapper">
             <div class="camera-zoom-preset-bar" id="cameraZoomPresets">
-                <button type="button" class="camera-zoom-btn active" data-zoom="1.0" onclick="applyCameraZoom(1.0)">1x</button>
+                <button type="button" class="camera-zoom-btn active" data-zoom="1.0"
+                    onclick="applyCameraZoom(1.0)">1x</button>
                 <button type="button" class="camera-zoom-btn" data-zoom="2.0" onclick="applyCameraZoom(2.0)">2x</button>
                 <button type="button" class="camera-zoom-btn" data-zoom="3.0" onclick="applyCameraZoom(3.0)">3x</button>
             </div>
             <div class="camera-zoom-slider-row">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                <input type="range" class="camera-zoom-slider" id="cameraZoomRange" min="1" max="5" step="0.1" value="1" oninput="applyCameraZoom(parseFloat(this.value))">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    <line x1="8" y1="11" x2="14" y2="11"></line>
+                </svg>
+                <input type="range" class="camera-zoom-slider" id="cameraZoomRange" min="1" max="5" step="0.1" value="1"
+                    oninput="applyCameraZoom(parseFloat(this.value))">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    <line x1="11" y1="8" x2="11" y2="14"></line>
+                    <line x1="8" y1="11" x2="14" y2="11"></line>
+                </svg>
             </div>
             <div class="camera-pinch-hint">ใช้นิ้วถ่าง/หุบเพื่อซูมกล้อง หรือกดปุ่ม/เลื่อนแถบด้านบน</div>
         </div>
 
-        <p id="cameraScanHint" style="color: white; margin-top: 10px; text-align: center; font-size: 0.9rem;">นำกล้องไปส่องที่บาร์โค้ดเพื่อสแกนอัตโนมัติ</p>
+        <p id="cameraScanHint" style="color: white; margin-top: 10px; text-align: center; font-size: 0.9rem;">
+            นำกล้องไปส่องที่บาร์โค้ดเพื่อสแกนอัตโนมัติ</p>
     </div>
 
     <script>
@@ -2190,13 +2397,13 @@
 
             const existingIndex = items.findIndex(i => i.code === scannedProductToAdd.code);
             const currentCartQty = existingIndex >= 0 ? items[existingIndex].qty : 0;
-            
+
             // Calculate how much is currently pending approval in the warehouse
             let pendingQty = 0;
             pendingWarehouseRequests.forEach(req => {
                 // If we are currently editing this exact request, don't double-count its old items
-                if (req.id === editingRequestId) return; 
-                
+                if (req.id === editingRequestId) return;
+
                 const reqItem = req.items.find(i => i.code === scannedProductToAdd.code);
                 if (reqItem) {
                     pendingQty += parseInt(reqItem.qty) || 0;
@@ -2263,7 +2470,7 @@
                 Papa.parse(csvText, {
                     header: true,
                     skipEmptyLines: true,
-                    transformHeader: function(h) { return h.trim(); },
+                    transformHeader: function (h) { return h.trim(); },
                     complete: function (results) {
                         mockProducts = results.data
                             .filter(row => {
@@ -2436,15 +2643,15 @@
 
             if (matchJob || matchName) {
                 closeVerificationPopup();
-                
+
                 // Set state for editing
                 editingRequestId = req.id;
                 document.getElementById('reqJobId').value = req.jobId || '';
                 document.getElementById('reqName').value = req.reqName || '';
-                
+
                 // Deep copy items to avoid reference mutation issues
-                items = req.items.map(i => ({...i}));
-                
+                items = req.items.map(i => ({ ...i }));
+
                 // Inform user and switch to requisition tab
                 showAlert("ยืนยันสำเร็จ", "ข้อมูลรายการถูกนำเข้าสู่หน้าเบิกสินค้าแล้ว คุณสามารถแก้ไขและส่งรายการใหม่ได้");
                 updateCartUI();
@@ -2484,7 +2691,7 @@
                 const isConfirmed = req.status === 'Confirmed';
                 const isReturned = req.status === 'Returned';
                 const isPending = !isConfirmed && !isReturned;
-                
+
                 let badgeHtml = '';
                 let jobIdColor = '#F59E0B'; // Pending color
 
@@ -2524,7 +2731,7 @@
             currentViewingHistoryReq = req;
             document.getElementById('historyJobId').innerText = req.jobId || '-';
             document.getElementById('historyReqName').innerText = req.reqName || '-';
-            
+
             // Update the status badge in the detail view
             const isPending = (req.status || '').toLowerCase() !== 'confirmed';
             const detailBadge = document.getElementById('historyDetailBadge');
@@ -2632,8 +2839,8 @@
 
             // Calculate and display summary of items
             const totalLineItems = (req.items && Array.isArray(req.items)) ? req.items.length : 0;
-            const totalQty = (req.items && Array.isArray(req.items)) 
-                ? req.items.reduce((sum, item) => sum + (Number(item.qty || item.quantity || 1)), 0) 
+            const totalQty = (req.items && Array.isArray(req.items))
+                ? req.items.reduce((sum, item) => sum + (Number(item.qty || item.quantity || 1)), 0)
                 : 0;
 
             const elWhHeaderCount = document.getElementById('warehouseHeaderItemCount');
@@ -2738,7 +2945,7 @@
                 event.preventDefault();
                 const barcode = event.target.value.trim();
                 if (!barcode) return;
-                
+
                 const foundProduct = mockProducts.find(p => p.barcode === barcode || p.code === barcode);
                 if (foundProduct) {
                     showAddItemPopup(foundProduct);
@@ -2960,7 +3167,7 @@
             modal._zoomGesturesInitialized = true;
 
             // Two-finger pinch to zoom & prevent page zooming
-            modal.addEventListener('touchstart', function(e) {
+            modal.addEventListener('touchstart', function (e) {
                 if (e.touches.length === 2) {
                     touchStartDistance = Math.hypot(
                         e.touches[0].clientX - e.touches[1].clientX,
@@ -2971,7 +3178,7 @@
                 }
             }, { passive: false });
 
-            modal.addEventListener('touchmove', function(e) {
+            modal.addEventListener('touchmove', function (e) {
                 if (e.touches.length === 2) {
                     e.preventDefault();
                     if (touchStartDistance > 0) {
@@ -2989,19 +3196,19 @@
                 }
             }, { passive: false });
 
-            modal.addEventListener('touchend', function(e) {
+            modal.addEventListener('touchend', function (e) {
                 if (e.touches.length < 2) {
                     touchStartDistance = 0;
                 }
             });
 
             // iOS Safari gesture events to prevent browser pinch zoom
-            modal.addEventListener('gesturestart', function(e) { e.preventDefault(); }, { passive: false });
-            modal.addEventListener('gesturechange', function(e) { e.preventDefault(); }, { passive: false });
-            modal.addEventListener('gestureend', function(e) { e.preventDefault(); }, { passive: false });
+            modal.addEventListener('gesturestart', function (e) { e.preventDefault(); }, { passive: false });
+            modal.addEventListener('gesturechange', function (e) { e.preventDefault(); }, { passive: false });
+            modal.addEventListener('gestureend', function (e) { e.preventDefault(); }, { passive: false });
 
             // Wheel zoom for mouse / desktop
-            modal.addEventListener('wheel', function(e) {
+            modal.addEventListener('wheel', function (e) {
                 if (e.target.closest('.camera-container')) {
                     e.preventDefault();
                     const delta = e.deltaY < 0 ? 0.2 : -0.2;
@@ -3039,8 +3246,8 @@
             const boxWidth = isVerticalScanner ? 160 : 260;
             const boxHeight = isVerticalScanner ? 260 : 160;
 
-            const config = { 
-                fps: 20, 
+            const config = {
+                fps: 20,
                 qrbox: { width: boxWidth, height: boxHeight },
                 experimentalFeatures: {
                     useBarCodeDetectorIfSupported: true
@@ -3069,7 +3276,7 @@
                 const modal = document.getElementById('cameraModal');
                 if (modal && !modal.classList.contains('active')) {
                     if (html5QrcodeScanner) {
-                        html5QrcodeScanner.stop().catch(() => {});
+                        html5QrcodeScanner.stop().catch(() => { });
                     }
                     return;
                 }
@@ -3081,7 +3288,7 @@
                 showAlert("ข้อผิดพลาด", "ไม่สามารถเปิดกล้องได้: " + err);
             });
         }
-        
+
         function toggleScannerOrientation() {
             if (html5QrcodeScanner && (html5QrcodeScanner.getState() === 2)) {
                 html5QrcodeScanner.stop().then(() => {
@@ -3098,7 +3305,7 @@
         function closeCamera() {
             dismissCameraModal();
             retryOcrScan();
-            
+
             if (html5QrcodeScanner) {
                 html5QrcodeScanner.stop().then(() => {
                     console.log("Scanner stopped");
@@ -3167,7 +3374,7 @@
                     d[i + 2] = val;
                 }
                 ctx.putImageData(imgData, 0, 0);
-            } catch(e) {
+            } catch (e) {
                 console.warn("Preprocessing canvas failed:", e);
             }
         }
@@ -3326,7 +3533,7 @@
                         if (detectedTexts && detectedTexts.length > 0) {
                             recognizedText = detectedTexts.map(t => t.rawValue).join(' ').trim();
                         }
-                    } catch(e) {
+                    } catch (e) {
                         console.warn("Native TextDetector error:", e);
                     }
                 }
@@ -3360,7 +3567,7 @@
 
                 handleOcrSuccess(recognizedText, cropThumbUrl);
 
-            } catch(err) {
+            } catch (err) {
                 console.error("OCR capture error:", err);
                 if (loadingOverlay) loadingOverlay.classList.remove('active');
                 handleOcrSuccess("", null);
@@ -3648,7 +3855,7 @@
             const cartDiv = document.getElementById('cartItems');
             const btnNext = document.getElementById('btnToSummary');
             const editingBadge = document.getElementById('editingBadge');
-            
+
             if (editingBadge) {
                 editingBadge.style.display = editingRequestId ? 'inline-block' : 'none';
             }
@@ -3739,9 +3946,9 @@
             // Push to Google Apps Script Backend (via REST API)
             if (GOOGLE_WEBAPP_URL && GOOGLE_WEBAPP_URL.startsWith("http")) {
                 isSavingToBackend = true;
-                const cleanItems = items.map(i => ({ 
-                    code: i.code, 
-                    name: i.name, 
+                const cleanItems = items.map(i => ({
+                    code: i.code,
+                    name: i.name,
                     qty: i.qty,
                     serial: i.serial || '',
                     inSystem: i.inSystemText || ''
@@ -3821,16 +4028,16 @@
                         body: JSON.stringify({ action: "confirm", reqId: currentViewingRequestId }),
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' }
                     })
-                    .then(r => r.json())
-                    .then(res => {
-                        console.log("Confirmed in backend:", res);
-                        loadProductsFromSheet(); // Reload updated stock
-                        if (confirmBtn) confirmBtn.innerText = originalText;
-                    })
-                    .catch(err => {
-                        console.error("Confirmation error:", err);
-                        if (confirmBtn) confirmBtn.innerText = originalText;
-                    });
+                        .then(r => r.json())
+                        .then(res => {
+                            console.log("Confirmed in backend:", res);
+                            loadProductsFromSheet(); // Reload updated stock
+                            if (confirmBtn) confirmBtn.innerText = originalText;
+                        })
+                        .catch(err => {
+                            console.error("Confirmation error:", err);
+                            if (confirmBtn) confirmBtn.innerText = originalText;
+                        });
                 }
 
                 if (!confirmedRequestIds.includes(currentViewingRequestId)) {
@@ -3966,18 +4173,18 @@
             } else {
                 worksheet.getCell('B4').value = '-';
             }
-            
+
             sourceItems.forEach((item, index) => {
                 const rowIndex = index + 8; // starting after headers (row 7 is table header)
                 const inSystem = item.inSystem !== undefined ? item.inSystem : (item.inSystemText || '');
                 const itemCode = (item.code || item.barcode || '').toString().trim();
                 const itemQty = item.qty !== undefined ? item.qty : (item.quantity !== undefined ? item.quantity : 1);
-                
+
                 // Add data row
                 const row = worksheet.addRow(['', inSystem, item.name || '', itemQty]);
                 // Set generous row height (82pt) to give large spacing between barcodes so scanners don't misread adjacent rows
                 row.height = 82;
-                
+
                 // Add borders, alignment and zebra background
                 const isEven = index % 2 === 1;
                 row.eachCell(cell => {
@@ -4012,7 +4219,7 @@
                             background: isEven ? '#f8fafc' : '#ffffff'
                         });
                         const base64Image = offscreenCanvas.toDataURL("image/png");
-                        
+
                         const imageId = workbook.addImage({
                             base64: base64Image,
                             extension: 'png',
