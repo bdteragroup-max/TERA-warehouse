@@ -1744,7 +1744,7 @@
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1.5rem;">
                 <div>
                     <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">รหัสงาน / โครงการ:</label>
-                    <input type="text" id="quickWithdrawJobIdModal" placeholder="เช่น JOB-1042" style="padding: 0.55rem; font-size: 0.85rem; border: 1px solid var(--border-color); border-radius: 8px; width: 100%;">
+                    <input type="text" id="quickWithdrawJobIdModal" list="jobIdOptions" placeholder="พิมพ์หรือเลือกรหัสงาน..." autocomplete="off" style="padding: 0.55rem; font-size: 0.85rem; border: 1px solid var(--border-color); border-radius: 8px; width: 100%;">
                 </div>
                 <div>
                     <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">ชื่อผู้เบิก:</label>
@@ -2259,7 +2259,8 @@
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
                     <div class="form-group" style="margin-bottom: 0;">
                         <label for="reqJobId">รหัสงาน / ชื่อโครงการ</label>
-                        <input type="text" id="reqJobId" placeholder="เช่น JOB-1042">
+                        <input type="text" id="reqJobId" list="jobIdOptions" placeholder="พิมพ์หรือเลือกรหัสงาน..." autocomplete="off">
+                        <datalist id="jobIdOptions"></datalist>
                     </div>
                     <div class="form-group" style="margin-bottom: 0;">
                         <label for="reqName">ชื่อผู้เบิก</label>
@@ -4378,8 +4379,32 @@
             }
         }
 
+        let jobList = [];
+
+        async function loadJobsFromSheet() {
+            if (!GOOGLE_WEBAPP_URL || !GOOGLE_WEBAPP_URL.startsWith("http")) return;
+            try {
+                const response = await fetch(GOOGLE_WEBAPP_URL + "?action=getJobs");
+                const data = await response.json();
+                if (Array.isArray(data) && data.length > 0) {
+                    jobList = data;
+                    renderJobOptions();
+                    console.log("Loaded jobs from sheet:", jobList.length);
+                }
+            } catch (err) {
+                console.warn("Could not load jobs from sheet:", err);
+            }
+        }
+
+        function renderJobOptions() {
+            const datalist = document.getElementById('jobIdOptions');
+            if (!datalist) return;
+            datalist.innerHTML = jobList.map(j => `<option value="${j.id}">${j.name}</option>`).join('');
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
             loadProductsFromSheet();
+            loadJobsFromSheet();
             switchTab('warehouse');
         });
 
@@ -5758,22 +5783,10 @@
             if (!rawText) return "";
             let text = rawText
                 .replace(/[|~_—`^*]/g, ' ')
-                // 1. Fix common Thai/English OCR character mixups for electrical specs
-                .replace(/\b([1-4])\s*พ[O0o]\b/gi, '$1NO')          // 1พO, 2พO -> 1NO, 2NO
-                .replace(/\b[ว\s]+พ[O0o]\b/gi, '2NO')              // วพO, วพ0 -> 2NO
-                .replace(/\b([1-4])\s*พC\b/gi, '$1NC')             // 1พC, 2พC -> 1NC, 2NC
-                .replace(/\b[ว\s]+NC\b/gi, '2NC')                  // วNC -> 2NC
-                .replace(/\b([1-4])\s*พ(?=[\s\-_/]|$)/g, '$1P')    // 1พ, 2พ, 3พ, 4พ -> 1P, 2P, 3P, 4P
-                .replace(/\b[ว\s]+P(?=[\s\-_/]|$)/gi, '2P')        // วP -> 2P
-                // 2. Fix voltage/current common OCR misreads
-                .replace(/([0-9]+)\s*[O0o]{2,3}\s*V/gi, '$100V')   // 5OOV -> 500V
-                .replace(/V\s*d\s*c/gi, 'Vdc')                     // V d c -> Vdc
-                .replace(/V\s*a\s*c/gi, 'Vac')                     // V a c -> Vac
-                .replace(/([0-9]+)\s*k\s*A/gi, '$1kA')             // 6 k A -> 6kA
-                // 3. Fix Thai words commonly found on boxes
-                .replace(/ขนา[เะ]/g, 'ขนาด')
-                .replace(/รุ[น่]/g, 'รุ่น')
-                .replace(/เบร[กค]เกอร[์์]?/g, 'เบรกเกอร์')
+                // Fix common OCR confusions between Thai and electrical specs (e.g., 2NO mistaken as วพO)
+                .replace(/\b[ว\s]*พ[O0o]/gi, '2NO')
+                .replace(/\b[ว\s]*NC/gi, '2NC')
+                .replace(/\bขนา[เะ]/g, 'ขนาด')
                 .replace(/\bแอมป[^\s]*/g, 'A');
 
             return text

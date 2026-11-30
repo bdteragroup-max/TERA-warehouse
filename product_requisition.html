@@ -1669,7 +1669,8 @@
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
                     <div class="form-group" style="margin-bottom: 0;">
                         <label for="reqJobId">รหัสงาน / ชื่อโครงการ</label>
-                        <input type="text" id="reqJobId" placeholder="เช่น JOB-1042">
+                        <input type="text" id="reqJobId" list="jobIdOptions" placeholder="พิมพ์หรือเลือกรหัสงาน..." autocomplete="off">
+                        <datalist id="jobIdOptions"></datalist>
                     </div>
                     <div class="form-group" style="margin-bottom: 0;">
                         <label for="reqName">ชื่อผู้เบิก</label>
@@ -2287,8 +2288,32 @@
             }
         }
 
+        let jobList = [];
+
+        async function loadJobsFromSheet() {
+            if (!GOOGLE_WEBAPP_URL || !GOOGLE_WEBAPP_URL.startsWith("http")) return;
+            try {
+                const response = await fetch(GOOGLE_WEBAPP_URL + "?action=getJobs");
+                const data = await response.json();
+                if (Array.isArray(data) && data.length > 0) {
+                    jobList = data;
+                    renderJobOptions();
+                    console.log("Loaded jobs from sheet:", jobList.length);
+                }
+            } catch (err) {
+                console.warn("Could not load jobs from sheet:", err);
+            }
+        }
+
+        function renderJobOptions() {
+            const datalist = document.getElementById('jobIdOptions');
+            if (!datalist) return;
+            datalist.innerHTML = jobList.map(j => `<option value="${j.id}">${j.name}</option>`).join('');
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
             loadProductsFromSheet();
+            loadJobsFromSheet();
             switchTab('requisition');
         });
 
